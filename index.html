@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Table & Thyme — Restaurant POS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></symbol><symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zm0 0v7"/></symbol><symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M3 15h18M9 5v14"/></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 15v3M12 9v9M17 5v13"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h12v4"/><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M16 13.5h2"/></symbol><symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></symbol><symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h4"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol></defs></svg>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">T<span>&</span>T</div>
+        <div><strong>Table & Thyme</strong><small>Restaurant POS</small></div>
+      </div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-item active" href="#top"><span class="nav-icon"><svg class="ico"><use href="#i-grid"/></svg></span><span class="nav-label">Overview</span></a>
+        <a class="nav-item" href="#menu"><span class="nav-icon"><svg class="ico"><use href="#i-utensils"/></svg></span><span class="nav-label">Menu</span></a>
+        <a class="nav-item" href="#tables"><span class="nav-icon"><svg class="ico"><use href="#i-table"/></svg></span><span class="nav-label">Tables</span> <em>6</em></a>
+        <a class="nav-item" href="#orders"><span class="nav-icon"><svg class="ico"><use href="#i-receipt"/></svg></span><span class="nav-label">Orders</span></a>
+        <a class="nav-item" href="#reports" data-action="reports"><span class="nav-icon"><svg class="ico"><use href="#i-chart"/></svg></span><span class="nav-label">Reports</span></a>
+        <a class="nav-item" href="#admin" data-action="admin"><span class="nav-icon"><svg class="ico"><use href="#i-lock"/></svg></span><span class="nav-label">Admin</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="shift-card"><div class="status-dot"></div><div><strong>Shift is active</strong><small>Since 09:00 AM</small></div><button aria-label="More shift options">•••</button></div>
+        <a class="nav-item" href="#settings" data-action="settings"><span class="nav-icon"><svg class="ico"><use href="#i-sliders"/></svg></span><span class="nav-label">Settings</span></a>
+        <div class="profile"><div class="avatar" id="profileAvatar">AK</div><div><strong id="managerName">Ali Khan</strong><small>Manager</small></div><span>⌄</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="top">
+      <header class="topbar">
+        <div><p class="eyebrow" id="todayDate">Tuesday, June 18, 2024</p><h1 id="greeting">Good morning, Ali</h1></div>
+        <div class="top-actions"><button class="theme-btn" id="themeBtn" aria-label="Change theme"><svg class="ico"><use href="#i-sun"/></svg><span>Theme</span></button><button class="icon-btn" id="notificationBtn" aria-label="Notifications"><svg class="ico"><use href="#i-bell"/></svg><b></b></button><button class="help-btn" id="helpBtn"><svg class="ico"><use href="#i-help"/></svg><span>Help center</span></button></div>
+      </header>
+
+      <section class="stats-grid" aria-label="Today's summary">
+        <article class="stat-card"><div class="stat-icon orange"><svg class="ico"><use href="#i-wallet"/></svg></div><div><p>Today's sales</p><h2>$2,840.50</h2><small class="up">↗ 12.8% <span>vs yesterday</span></small></div><div class="sparkline"><svg viewBox="0 0 74 28" preserveAspectRatio="none"><polyline points="0,22 12,12 24,18 36,8 48,14 60,6 74,10"/></svg></div></article>
+        <article class="stat-card"><div class="stat-icon purple"><svg class="ico"><use href="#i-bag"/></svg></div><div><p>Orders today</p><h2>86</h2><small class="up">↗ 8.2% <span>vs yesterday</span></small></div><div class="sparkline"><svg viewBox="0 0 74 28" preserveAspectRatio="none"><polyline points="0,8 12,20 24,10 36,16 48,6 60,14 74,8"/></svg></div></article>
+        <article class="stat-card"><div class="stat-icon blue"><svg class="ico"><use href="#i-calc"/></svg></div><div><p>Avg. order value</p><h2>$33.03</h2><small class="down">↘ 2.4% <span>vs yesterday</span></small></div><div class="sparkline"><svg viewBox="0 0 74 28" preserveAspectRatio="none"><polyline points="0,6 12,10 24,8 36,16 48,12 60,20 74,22"/></svg></div></article>
+        <article class="stat-card"><div class="stat-icon green"><svg class="ico"><use href="#i-users"/></svg></div><div><p>Table occupancy</p><h2>72%</h2><small class="up">↗ 5.1% <span>vs yesterday</span></small></div><div class="sparkline"><svg viewBox="0 0 74 28" preserveAspectRatio="none"><polyline points="0,20 12,12 24,16 36,8 48,14 60,6 74,4"/></svg></div></article>
+      </section>
+
+      <section class="workspace">
+        <div class="menu-panel" id="menu">
+          <div class="section-heading"><div><h2>Menu</h2><p>Choose an item to add to the order</p></div><button class="outline-btn" id="addItemBtn">＋ Add item</button></div>
+          <div class="search-row"><div class="search-box"><svg class="ico"><use href="#i-search"/></svg><input id="searchInput" type="search" placeholder="Search menu items..." /></div><button class="filter-btn" id="filterBtn"><svg class="ico"><use href="#i-sliders"/></svg><span>Filter</span></button></div>
+          <div class="categories" role="tablist"><button class="category active" data-category="All">All items <span>24</span></button><button class="category" data-category="Starters">Starters <span>6</span></button><button class="category" data-category="Mains">Mains <span>8</span></button><button class="category" data-category="Pizza">Pizza <span>4</span></button><button class="category" data-category="Desserts">Desserts <span>3</span></button><button class="category" data-category="Drinks">Drinks <span>3</span></button></div>
+          <div class="menu-grid" id="menuGrid"></div>
+        </div>
+        <aside class="order-panel" id="orders">
+          <div class="order-top"><div><span class="live-dot"></span><span class="order-label">Current order</span><h2 id="orderTitle">Table 04 <span class="chevron">⌄</span></h2></div><button class="more-btn" id="orderMoreBtn">•••</button></div>
+          <div class="order-type" aria-label="Order type"><button class="order-type-btn active" data-order-type="Dine-in"><svg class="ico"><use href="#i-utensils"/></svg> <span>Dine-in</span></button><button class="order-type-btn" data-order-type="Takeaway"><svg class="ico"><use href="#i-bag"/></svg> <span>Takeaway</span></button></div>
+          <div class="order-meta"><span>Guests <strong>2</strong></span><span class="order-time">Started 12:42 PM</span></div>
+          <div class="order-items" id="orderItems"><div class="empty-order"><div><svg class="ico"><use href="#i-receipt"/></svg></div><p>Your order is empty</p><small>Select items from the menu</small></div></div>
+          <div class="bill-summary"><div><span>Subtotal</span><strong id="subtotal">$0.00</strong></div><div><span>Service charge <small>5%</small></span><strong id="serviceCharge">$0.00</strong></div><div><span>Tax <small>8%</small></span><strong id="tax">$0.00</strong></div><div class="total-row"><span>Total</span><strong id="total">$0.00</strong></div></div>
+          <div class="order-actions"><button class="discount-btn" id="discountBtn">♢ Add discount</button><button class="hold-btn" id="holdBtn">⏸ Hold order</button></div><div class="secondary-actions"><button id="printBillBtn">▣ Print bill</button><button id="heldOrdersBtn">▤ Held orders <span id="heldCount">0</span></button></div><button class="pay-btn" id="payBtn" disabled>Proceed to payment <span>→</span></button>
+        </aside>
+      </section>
+
+      <section class="bottom-section" id="tables"><div class="section-heading"><div><h2>Table overview</h2><p>Live floor status</p></div><button class="text-btn">View all tables →</button></div><div class="table-grid"><div class="table-card occupied"><span>Table 01</span><strong>Occupied</strong><small>2 guests · $84.00</small></div><div class="table-card available"><span>Table 02</span><strong>Available</strong><small>Seats 4 guests</small></div><div class="table-card occupied"><span>Table 03</span><strong>Occupied</strong><small>4 guests · $156.50</small></div><div class="table-card active-table"><span>Table 04 <b>Selected</b></span><strong>Ordering</strong><small>2 guests · $0.00</small></div><div class="table-card reserved"><span>Table 05</span><strong>Reserved</strong><small>Tonight · 7:00 PM</small></div><div class="table-card available"><span>Table 06</span><strong>Available</strong><small>Seats 2 guests</small></div></div></section>
+    </main>
+  </div>
+  <a class="cart-fab empty" id="cartFab" href="#orders"><span id="fabText">View order</span><span id="fabTotal"></span></a>
+  <div class="toast" id="toast">Item added to order</div>
+  <div class="modal-backdrop" id="paymentModal"><div class="payment-modal"><button class="close-modal" id="closeModal">×</button><div class="modal-icon">✓</div><p class="eyebrow">Ready to complete</p><h2>Take payment</h2><p class="modal-total" id="modalTotal">$0.00</p><div class="payment-methods"><button class="method active">▣<span>Card</span></button><button class="method">▤<span>Cash</span></button><button class="method">⌁<span>Wallet</span></button></div><label class="receive-label" for="receivedAmount">Amount received</label><div class="receive-box"><span>Rs</span><input id="receivedAmount" type="number" min="0" step="0.01" placeholder="0.00" /></div><div class="change-row"><span>Change due</span><strong id="changeDue">$0.00</strong></div><button class="confirm-pay" id="confirmPay" disabled>Confirm payment</button></div></div>
+  <div class="modal-backdrop" id="settingsModal"><div class="payment-modal settings-modal"><button class="close-modal" data-close="settingsModal">×</button><div class="modal-icon">⚙</div><p class="eyebrow">Workspace settings</p><h2>POS settings</h2><label class="setting-field">Restaurant name<input id="restaurantName" value="Table & Thyme" /></label><label class="setting-field">Receipt logo / initials<input id="restaurantLogo" value="T&T" maxlength="5" /></label><label class="setting-field">Receipt logo image <input id="logoImageInput" type="file" accept="image/png,image/jpeg,image/webp" /></label><label class="setting-field">Address / phone<input id="receiptContactInput" placeholder="123 Main Street · 0300 1234567" /></label><label class="setting-field">Receipt footer<input id="receiptFooterInput" value="Thank you for dining with us!" /></label><label class="setting-field">Receipt paper<select id="paperSelect"><option value="80">80 mm thermal roll</option><option value="58">58 mm thermal roll</option><option value="a4">A4 sheet</option></select></label><label class="setting-field">App theme<select id="themeSelect"><option value="warm">Thyme green</option><option value="midnight">Midnight</option><option value="ocean">Ocean blue</option></select></label><label class="setting-check"><input id="autoPrintInput" type="checkbox" checked /> Auto print receipt after payment</label><label class="setting-field">Tax rate (%)<input id="taxRate" type="number" min="0" max="30" step="0.5" value="8" /></label><label class="setting-field">Service charge (%)<input id="serviceRate" type="number" min="0" max="30" step="0.5" value="5" /></label><button class="confirm-pay" id="saveSettings">Save settings</button></div></div>
+  <div class="modal-backdrop" id="adminModal"><div class="payment-modal admin-modal"><button class="close-modal" data-close="adminModal">×</button><div class="modal-icon">🔒</div><p class="eyebrow">Restricted area</p><h2>Admin access</h2><p class="admin-note">Enter your admin PIN to manage settings and view stored sales data.</p><label class="setting-field">Admin PIN<input id="adminPin" type="password" inputmode="numeric" maxlength="8" placeholder="Enter PIN" /></label><p class="login-error" id="loginError"></p><button class="confirm-pay" id="adminLogin">Unlock admin</button></div></div>
+  <div class="modal-backdrop" id="heldOrdersModal"><div class="payment-modal held-modal"><button class="close-modal" data-close="heldOrdersModal">×</button><div class="modal-icon">⏸</div><p class="eyebrow">Saved for later</p><h2>Held orders</h2><div id="heldOrdersList" class="held-list"></div></div></div>
+  <section class="print-receipt" id="printReceipt">
+    <header class="rc-head">
+      <div class="receipt-logo" id="receiptLogoBox"><img id="receiptLogoImage" alt="" /><span id="receiptLogo">T&T</span></div>
+      <h1 id="receiptName">Table & Thyme</h1>
+      <p class="receipt-contact" id="receiptContact"></p>
+      <p class="rc-title" id="receiptTitle">Payment receipt</p>
+    </header>
+    <dl class="rc-meta">
+      <div><dt>Receipt no.</dt><dd id="receiptNo">#1001</dd></div>
+      <div><dt>Date</dt><dd id="receiptDate"></dd></div>
+      <div><dt>Order</dt><dd id="receiptMeta"></dd></div>
+      <div><dt>Cashier</dt><dd id="receiptCashier"></dd></div>
+    </dl>
+    <div class="rc-cols"><span>Item</span><span>Amount</span></div>
+    <div id="receiptItems"></div>
+    <div class="rc-sums" id="receiptSums"></div>
+    <div class="receipt-total"><span>Total</span><strong id="receiptTotal">Rs 0.00</strong></div>
+    <div class="rc-pay" id="receiptPay"></div>
+    <p class="receipt-thanks" id="receiptFooter">Thank you for dining with us!</p>
+  </section>
+  <div class="modal-backdrop" id="addItemModal"><div class="payment-modal add-item-modal"><button class="close-modal" data-close="addItemModal">Ã—</button><div class="modal-icon">＋</div><p class="eyebrow">Menu management</p><h2>Add menu item</h2><label class="setting-field">Item name<input id="newItemName" placeholder="e.g. Chicken Karahi" /></label><label class="setting-field">Category<select id="newItemCategory"><option>Starters</option><option>Mains</option><option>Pizza</option><option>Desserts</option><option>Drinks</option></select></label><label class="setting-field">Price (Rs)<input id="newItemPrice" type="number" min="0" step="0.01" placeholder="850" /></label><label class="setting-field">Description<input id="newItemDesc" placeholder="Short description" /></label><label class="setting-field">Image URL <small>(optional)</small><input id="newItemImage" type="url" placeholder="https://..." /></label><p class="login-error" id="newItemError"></p><button class="confirm-pay" id="saveNewItem">Add to menu</button></div></div>
+  <div class="auth-screen" id="authScreen"><div class="auth-card"><div class="brand-mark">T<span>&</span>T</div><p class="eyebrow">Restaurant workspace</p><h1 id="authTitle">Sign in to your setup</h1><p class="auth-note">Each username has its own menu, settings and order data.</p><label class="setting-field">Username<input id="authUsername" autocomplete="username" placeholder="e.g. myrestaurant" /></label><label class="setting-field">Password<input id="authPassword" type="password" autocomplete="current-password" placeholder="Enter password" /></label><p class="login-error" id="authError"></p><button class="confirm-pay" id="loginBtn">Sign in</button><button class="auth-switch" id="authSwitch">New restaurant? Create an account</button></div></div>
+  <script src="script.js"></script>
+</body>
+</html>
