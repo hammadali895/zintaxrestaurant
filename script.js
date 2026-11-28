@@ -1,7 +1,7 @@
 /* ---- Account login and per-restaurant local workspace ---- */
 const accountStoreKey='restaurantAccounts';let authMode='login';let currentUser=sessionStorage.getItem('restaurantUser')||'';
 const readAccounts=()=>JSON.parse(localStorage.getItem(accountStoreKey)||'{}');
-const workspaceKeys=['posCart','posHeldOrders','posOrderHistory','posCustomMenu','posTaxRate','posServiceRate','posManagerName','posRestaurantName','posRestaurantLogo','posLogoImage','posReceiptContact','posReceiptFooter','posAutoPrint','posTheme','posOrderType','posSelectedTable','posReceiptNo','posPaper'];
+const workspaceKeys=['posCart','posHeldOrders','posOrderHistory','posCustomMenu','posDeletedMenuItems','posTaxRate','posServiceRate','posManagerName','posRestaurantName','posRestaurantLogo','posLogoImage','posReceiptContact','posReceiptFooter','posAutoPrint','posTheme','posOrderType','posSelectedTable','posReceiptNo','posPaper'];
 function loadWorkspace(user){const a=readAccounts()[user]||{};workspaceKeys.forEach(k=>{if(a.data&&Object.prototype.hasOwnProperty.call(a.data,k))localStorage.setItem(k,a.data[k]);else localStorage.removeItem(k)});sessionStorage.setItem('restaurantUser',user);currentUser=user}
 function saveWorkspace(){if(!currentUser)return;const accounts=readAccounts();if(!accounts[currentUser])return;const data={};workspaceKeys.forEach(k=>{const v=localStorage.getItem(k);if(v!==null)data[k]=v});accounts[currentUser].data=data;localStorage.setItem(accountStoreKey,JSON.stringify(accounts))}
 function showAuth(){document.body.classList.add('auth-required');const form=()=>{const u=$('#authUsername').value.trim().toLowerCase(),p=$('#authPassword').value;if(!u||!p)return $('#authError').textContent='Enter username and password.';const accounts=readAccounts();if(authMode==='create'){if(accounts[u])return $('#authError').textContent='Username already exists.';accounts[u]={password:p,data:{}};localStorage.setItem(accountStoreKey,JSON.stringify(accounts));loadWorkspace(u);location.reload()}else{if(!accounts[u]||accounts[u].password!==p)return $('#authError').textContent='Incorrect username or password.';loadWorkspace(u);location.reload()}};$('#loginBtn').addEventListener('click',form);$('#authPassword').addEventListener('keydown',e=>{if(e.key==='Enter')form()});$('#authSwitch').addEventListener('click',()=>{authMode=authMode==='login'?'create':'login';$('#authTitle').textContent=authMode==='create'?'Create your restaurant setup':'Sign in to your setup';$('#loginBtn').textContent=authMode==='create'?'Create account':'Sign in';$('#authSwitch').textContent=authMode==='create'?'Already have an account? Sign in':'New restaurant? Create an account';$('#authError').textContent=''})}
@@ -17,7 +17,7 @@ const menuItems=[
  {id:8,name:'Berry Cheesecake',category:'Desserts',price:9.5,desc:'Mixed berries, biscuit crumb',img:'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=500&q=80'},
  {id:9,name:'Fresh Lemonade',category:'Drinks',price:5.5,desc:'Fresh lemon, mint, soda',img:'https://images.unsplash.com/photo-1621263764928-df1444c5e859?auto=format&fit=crop&w=500&q=80'}
 ];
-const customMenuItems=JSON.parse(localStorage.getItem('posCustomMenu')||'[]');menuItems.push(...customMenuItems);
+const customMenuItems=JSON.parse(localStorage.getItem('posCustomMenu')||'[]');const deletedMenuItems=JSON.parse(localStorage.getItem('posDeletedMenuItems')||'[]');for(let i=menuItems.length-1;i>=0;i--)if(deletedMenuItems.includes(menuItems[i].id))menuItems.splice(i,1);menuItems.push(...customMenuItems);
  let cart=JSON.parse(localStorage.getItem('posCart')||'[]');let activeCategory='All';let discount=0;let taxRate=Number(localStorage.getItem('posTaxRate'))||8;let serviceRate=Number(localStorage.getItem('posServiceRate'))||5;let heldOrders=JSON.parse(localStorage.getItem('posHeldOrders')||'[]');let orderHistory=JSON.parse(localStorage.getItem('posOrderHistory')||'[]');let managerName=localStorage.getItem('posManagerName')||'Ali Khan';let restaurantName=localStorage.getItem('posRestaurantName')||'Table & Thyme';let restaurantLogo=localStorage.getItem('posRestaurantLogo')||'T&T';let logoImage=localStorage.getItem('posLogoImage')||'';let receiptContact=localStorage.getItem('posReceiptContact')||'';let receiptFooter=localStorage.getItem('posReceiptFooter')||'Thank you for dining with us!';let autoPrint=localStorage.getItem('posAutoPrint')!=='false';let theme=localStorage.getItem('posTheme')||'warm';let orderType=localStorage.getItem('posOrderType')||'Dine-in';let selectedTable=localStorage.getItem('posSelectedTable')||'Table 04';let adminUnlocked=sessionStorage.getItem('posAdminUnlocked')==='true';
  const $=s=>document.querySelector(s);const money=n=>`Rs ${Number(n).toLocaleString('en-PK',{minimumFractionDigits:2,maximumFractionDigits:2})}`;const pruneHistory=()=>{const cutoff=Date.now()-90*24*60*60*1000;orderHistory=orderHistory.filter(o=>new Date(o.createdAt).getTime()>=cutoff)};pruneHistory();function persistData(){pruneHistory();localStorage.setItem('posCart',JSON.stringify(cart));localStorage.setItem('posHeldOrders',JSON.stringify(heldOrders));localStorage.setItem('posOrderHistory',JSON.stringify(orderHistory))}
 function renderMenu(){const q=$('#searchInput').value.toLowerCase();const list=menuItems.filter(i=>(activeCategory==='All'||i.category===activeCategory)&&(`${i.name} ${i.desc}`.toLowerCase().includes(q)));$('#menuGrid').innerHTML=list.map(i=>`<article class="menu-item"><div class="food-image" style="background-image:url('${i.img}')"></div><div class="food-info"><h3>${i.name}</h3><p>${i.desc}</p><div class="food-footer"><span class="price">${money(i.price)}</span><button class="add-btn" data-add="${i.id}" aria-label="Add ${i.name}">+</button></div></div></article>`).join('')||'<p style="color:#aaa;font-size:12px;padding:20px">No items found.</p>'}
@@ -86,4 +86,39 @@ $('#paperSelect').value=paper;applyPaper();setGreeting();setCounts();
 /* ---- mobile "View order" bar ---- */
 const _updateTotals=updateTotals;
 updateTotals=function(){const r=_updateTotals();const n=cart.reduce((s,c)=>s+c.qty,0),f=$('#cartFab');if(f){f.classList.toggle('empty',!n);$('#fabText').textContent=`View order (${n} item${n===1?'':'s'})`;$('#fabTotal').textContent=money(r)}return r};
-updateTotals();
+ updateTotals();
+
+/* ---- Custom menu pictures and delete controls ---- */
+function addCustomMenuControls(){
+  document.querySelectorAll('#menuGrid .menu-item').forEach(card=>{
+    const add=card.querySelector('[data-add]');
+    if(!add||card.querySelector('[data-delete-item]'))return;
+    const image=card.querySelector('.food-image');
+    const button=document.createElement('button');
+    button.className='delete-menu-btn';button.dataset.deleteItem=add.dataset.add;
+    button.type='button';button.title='Delete item';button.setAttribute('aria-label','Delete menu item');button.textContent='×';
+    image.appendChild(button);
+  });
+}
+const originalRenderMenu=renderMenu;
+renderMenu=function(){originalRenderMenu();addCustomMenuControls()};
+const imageFileInput=document.createElement('input');
+imageFileInput.type='file';imageFileInput.accept='image/png,image/jpeg,image/webp';imageFileInput.id='newItemImageFile';imageFileInput.style.display='none';
+$('#newItemImage').parentElement.parentElement.appendChild(imageFileInput);
+const imageUploadLabel=document.createElement('label');
+imageUploadLabel.className='setting-field';imageUploadLabel.innerHTML='Picture upload <small>(optional)</small>';
+imageUploadLabel.appendChild(imageFileInput);$('#newItemImage').parentElement.parentElement.appendChild(imageUploadLabel);
+imageFileInput.addEventListener('change',e=>{
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();reader.onload=()=>{$('#newItemImage').value=reader.result};reader.readAsDataURL(file);
+});
+$('#menuGrid').addEventListener('click',e=>{
+  const button=e.target.closest('[data-delete-item]');if(!button)return;
+  const id=Number(button.dataset.deleteItem),item=menuItems.find(x=>x.id===id);if(!item)return;
+  if(!confirm(`Delete ${item.name} from the menu?`))return;
+  const menuIndex=menuItems.findIndex(x=>x.id===id);if(menuIndex>=0)menuItems.splice(menuIndex,1);
+  const savedIndex=customMenuItems.findIndex(x=>x.id===id);if(savedIndex>=0)customMenuItems.splice(savedIndex,1);
+  if(!deletedMenuItems.includes(id))deletedMenuItems.push(id);
+  cart=cart.filter(x=>x.id!==id);localStorage.setItem('posCustomMenu',JSON.stringify(customMenuItems));localStorage.setItem('posDeletedMenuItems',JSON.stringify(deletedMenuItems));persistData();setCounts();renderMenu();renderCart();saveWorkspace();showToast(`${item.name} deleted`);
+});
+renderMenu();
